@@ -90,7 +90,15 @@ var TG_NICK = 'danlmr';
         var src = btn.dataset.video;
         frame.classList.toggle('lb__frame--v', btn.dataset.vertical === '1');
         frame.classList.toggle('lb__frame--round', btn.dataset.round === '1');
-        frame.innerHTML = src
+        if (src && /[.]mp4$/i.test(src)) {
+          var video = document.createElement('video');
+          video.controls = true;
+          video.playsInline = true;
+          video.src = src;
+          video.setAttribute('aria-label', btn.getAttribute('aria-label'));
+          frame.replaceChildren(video);
+          video.play().catch(function () { /* Controls remain available. */ });
+        } else frame.innerHTML = src
           ? '<iframe src="' + src + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео"></iframe>'
           : '<div class="lb__empty">' + (document.documentElement.lang === 'en' ? 'Video coming soon' : 'Видео скоро будет здесь') + '</div>';
         lb.classList.add('is-open');
@@ -115,6 +123,13 @@ var TG_NICK = 'danlmr';
   /* монтаж: вкладки вертикальные / горизонтальные */
   var tabs = document.querySelectorAll('.tab');
   tabs.forEach(function (tab) {
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var next = tabs[(Array.prototype.indexOf.call(tabs, tab) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      next.click();
+      next.focus();
+    });
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) {
         var on = t === tab;
