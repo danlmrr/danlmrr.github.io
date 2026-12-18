@@ -1,0 +1,18 @@
+#motion{scroll-margin-top:50px;padding-bottom:0}
+#motion .sec__title{font-size:clamp(26px,4vw,57px)}
+.vinyl-stage{display:block;position:relative;isolation:isolate;overflow:hidden;width:100%;padding:0;cursor:pointer;border:1px solid #ffffff29;border-radius:26px;background:#10110f}
+.vinyl-stage img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.vinyl-play{position:absolute;left:4%;bottom:7%;display:flex;align-items:center;gap:.56em;border-radius:99px;padding:.78em 1.32em;background:var(--lime);color:#10110e;font:700 clamp(14px,1.4vw,19px)/1 Manrope,sans-serif}
+.vinyl-play svg{width:1em;height:1em}
+.vinyl-stage:hover .vinyl-play{background:#fff}
+@media(prefers-reduced-motion:no-preference){.vinyl-stage:hover img{transform:scale(1.025)}}
+.vinyl-caption{display:flex;align-items:baseline;gap:20px;padding-top:22px;flex-wrap:wrap}
+.vinyl-caption h3{font-size:clamp(19px,2vw,30px)}
+.vinyl-caption p{font-size:16px;color:var(--muted)}
+.vinyl-caption a{margin-left:auto;color:var(--lime);font-size:16px;font-weight:700}
+.vinyl-caption a:hover{text-decoration:underline}
+@media(max-width:780px){
+ #motion .sec__title{font-size:clamp(21px,6.8vw,43px)}
+ .vinyl-stage{border-radius:16px}.vinyl-caption{display:grid;grid-template-columns:1fr auto;gap:11px;padding-top:17px}
+ .vinyl-caption p{grid-column:span 2;grid-row:2}.vinyl-caption p,.vinyl-caption a{font-size:14px}
+}
