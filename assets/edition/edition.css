@@ -45,8 +45,10 @@
 .bb-lines i,.bb-lines b{position:absolute;right:5%;top:5%;font:italic 1.6cqw Georgia}
 .bb-lines b{top:45%}
 .bb h2{font:italic clamp(27px,4.1cqw,60px)/1.05 Georgia,serif;letter-spacing:-.035em}
+.bb-guide h3{font:700 clamp(15px,1.6cqw,21px)/1.25 Manrope,sans-serif;margin-top:1.4em}
+.bb-guide h3+p{margin-top:.4em}
 .bb-guide p{margin-top:1em;font-size:clamp(14px,1.45cqw,20px);line-height:1.5;color:#301c15}
-.bb-inks{grid-template-columns:repeat(3,1fr);border-block:1px solid}
+.bb-inks{grid-template-columns:repeat(3,1fr);border-bottom:1px solid}
 .bb-inks div{padding:10%;background:var(--jam);color:var(--cream)}
 .bb-inks div:nth-child(2){background:var(--cream);color:var(--jam)}
 .bb-inks div:last-child{background:#301c15}
