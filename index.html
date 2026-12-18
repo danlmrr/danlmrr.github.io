@@ -20,6 +20,7 @@
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v=202611180933">
 <link rel="stylesheet" href="/assets/folio/projects.css?v=1">
+<link rel="stylesheet" href="/assets/edition/edition.css?v=2">
 </head>
 <body>
 <div id="top"></div>
@@ -81,19 +82,31 @@
     <div class="cases">
       <a class="case rv case--wide" href="/bagu/" data-cat="identity logo print" data-wide="1">
         <div class="case__img" style="background-image:url(/assets/folio/cafe.webp)"></div>
-        <div class="case__meta"><span class="case__name">BAGU</span><span class="case__type">Айдентика пекарни</span></div>
+        <div class="case__meta"><span class="case__name">BAGU</span><span class="case__type">Мини-брендбук пекарни</span></div>
       </a>
       <a class="case rv" href="/laita/" data-cat="web" data-wide="0">
-        <div class="case__img" style="background-image:url(/assets/folio/house.webp)"></div>
+        <div class="case__img cv-laita" aria-hidden="true"><span>Laita</span></div>
         <div class="case__meta"><span class="case__name">Laita</span><span class="case__type">Сайт бюро</span></div>
       </a>
       <a class="case rv" href="/sdvig/" data-cat="social print" data-wide="0">
         <div class="case__img show-shift"><img src="/assets/folio/shift.webp" alt=""></div>
         <div class="case__meta"><span class="case__name">Сдвиг</span><span class="case__type">Афиша и билет</span></div>
       </a>
+      <a class="case rv" href="/priliv/" data-cat="print" data-wide="0">
+        <div class="case__img cv-priliv" aria-hidden="true"><div class="ma-cover"><div>63°25′ N &nbsp; / &nbsp; 19°00′ W <span>№ 01 &nbsp; 2026</span></div><b>ПРИЛИВ</b><small>ЖУРНАЛ О ХОЛОДНОЙ ВОДЕ</small><i>Чёрный<br>песок</i></div></div>
+        <div class="case__meta"><span class="case__name">Прилив</span><span class="case__type">Журнал</span></div>
+      </a>
+      <a class="case rv" href="/silt/" data-cat="social print" data-wide="0">
+        <div class="case__img cv-silt" aria-hidden="true"></div>
+        <div class="case__meta"><span class="case__name">SILT</span><span class="case__type">Реклама парфюма</span></div>
+      </a>
+      <a class="case rv" href="/pause/" data-cat="web" data-wide="0">
+        <div class="case__img cv-pause" aria-hidden="true"><div class="pa-sun" aria-hidden="true"></div><span>25:00</span></div>
+        <div class="case__meta"><span class="case__name">Пауза</span><span class="case__type">Веб-приложение</span></div>
+      </a>
       <a class="case rv" href="/cases/avk.html" data-cat="social" data-wide="0">
-        <div class="case__img"><div class="racing"><span>АВК <i>×</i></span><b>EBANKO<br>RACING</b></div></div>
-        <div class="case__meta"><span class="case__name">АВК × ЕБАНЬКО RACING</span><span class="case__type">Соцсети</span></div>
+        <div class="case__img cv-avk" aria-hidden="true"><b>AVK<i>///</i></b></div>
+        <div class="case__meta"><span class="case__name">Автосервис АВК</span><span class="case__type">Соцсети</span></div>
       </a>
       <a class="case rv" href="/zests/" data-cat="identity print" data-wide="0">
         <div class="case__img" style="background-image:url(/assets/folio/soda.webp)"></div>
@@ -114,7 +127,7 @@
       <button class="tab" type="button" role="tab" id="tab-h" aria-controls="grid-h" aria-selected="false" tabindex="-1">Горизонтальные</button>
     </div>
     <div class="vgrid vgrid--v" id="grid-v" role="tabpanel" aria-labelledby="tab-v">
-        <button class="vcard rv" type="button" data-video="/assets/folio/shift.mp4" data-vertical="1" aria-label="Смотреть Сдвиг · Видеоафиша, 8 с">
+        <button class="vcard rv" type="button" data-video="/assets/edition/sdvig.mp4" data-vertical="1" aria-label="Смотреть Сдвиг · Видеоафиша, 8 с">
           <span class="vcard__box" style="background-image:url(/assets/folio/shift.webp)"><span class="vcard__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0E0E0E" d="M7 4.5v15l13-7.5z"/></svg></span></span>
           <span class="vcard__cap">Сдвиг · Видеоафиша, 8 с</span>
         </button>
