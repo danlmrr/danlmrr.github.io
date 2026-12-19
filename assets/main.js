@@ -74,42 +74,32 @@ var TG_NICK = 'danlmr';
     });
   });
 
-  /* поп-ап видео */
-  var lb = document.querySelector('.lb');
-  if (lb) {
-    var frame = lb.querySelector('.lb__frame'), closeBtn = lb.querySelector('.lb__close'), lastFocus = null;
-    function closeLb() {
-      lb.classList.remove('is-open');
-      frame.innerHTML = '';
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
+  /* Видео в карточках. Без JS остаются стандартные элементы управления. */
+  var clips = document.querySelectorAll('.inline-video video');
+  clips.forEach(function (clip) {
+    var start = clip.parentElement.querySelector('.video-start');
+    function showCover() {
+      clip.controls = false;
+      start.hidden = false;
     }
-    document.querySelectorAll('[data-video]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        lastFocus = btn;
-        var src = btn.dataset.video;
-        frame.classList.toggle('lb__frame--v', btn.dataset.vertical === '1');
-        frame.classList.toggle('lb__frame--round', btn.dataset.round === '1');
-        if (src && /[.]mp4$/i.test(src)) {
-          var video = document.createElement('video');
-          video.controls = true;
-          video.playsInline = true;
-          video.src = src;
-          video.setAttribute('aria-label', btn.getAttribute('aria-label'));
-          frame.replaceChildren(video);
-          video.play().catch(function () { /* Controls remain available. */ });
-        } else frame.innerHTML = src
-          ? '<iframe src="' + src + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Видео"></iframe>'
-          : '<div class="lb__empty">' + (document.documentElement.lang === 'en' ? 'Video coming soon' : 'Видео скоро будет здесь') + '</div>';
-        lb.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-        closeBtn.focus();
-      });
+    showCover();
+    start.addEventListener('click', function () {
+      start.hidden = true;
+      clip.controls = true;
+      clip.focus({ preventScroll: true });
+      clip.play().catch(function () { /* Можно запустить вручную. */ });
     });
-    closeBtn.addEventListener('click', closeLb);
-    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb(); });
-  }
+    clip.addEventListener('play', function () {
+      clips.forEach(function (other) { if (other !== clip) other.pause(); });
+    });
+    clip.addEventListener('ended', function () {
+      if (document.fullscreenElement === clip) return;
+      var focused = document.activeElement === clip;
+      clip.load();
+      showCover();
+      if (focused) start.focus({ preventScroll: true });
+    });
+  });
 
   /* плёночное зерно: готовая текстура, движется сдвигом (без перерисовки) */
   var grain = document.createElement('div'); grain.className = 'grain'; grain.setAttribute('aria-hidden', 'true');
@@ -135,7 +125,9 @@ var TG_NICK = 'danlmr';
         var on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (!on) panel.querySelectorAll('video').forEach(function (clip) { clip.pause(); });
+        panel.hidden = !on;
       });
     });
   });
