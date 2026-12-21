@@ -1,0 +1,42 @@
+.market-strip{grid-column:1/-1}
+.market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.45vw,20px)}
+.market-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:clamp(8px,1.15vw,16px);transition:transform .2s}
+.market-strip .case__meta{align-items:center}
+.market-strip .case__type{display:flex;align-items:center;gap:10px}
+.market-strip .case__type:after{content:'↗';font-size:1.3em;color:var(--lime)}
+.market-page{padding-top:clamp(15px,4vw,58px);padding-bottom:clamp(45px,7vw,100px)}
+.market-page .crumbs{margin-bottom:24px}
+.market-page h1{font-size:clamp(29px,4.65vw,65px);text-wrap:balance}
+.market-intro{margin:18px 0 32px;color:var(--muted);font-size:clamp(16px,1.4vw,19px);max-width:55ch}
+.market-item{display:block;min-width:0;cursor:zoom-in}
+.market-item h2{margin:16px 0 4px;font-size:clamp(17px,1.5vw,21px);line-height:1.2}
+.market-item p{color:var(--muted);font-size:15px;line-height:1.4}
+@media(hover:hover){
+ .market-item:hover img,.market-strip:hover img{transform:translateY(-4px)}
+ .market-item:hover h2{color:var(--lime)}
+}
+@media(max-width:860px){
+ .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .market-page .market-grid{row-gap:28px;column-gap:14px}
+ .market-item h2{margin-top:10px}
+ .market-intro{margin:14px 0 22px}
+}
+@media(max-width:520px){
+ .market-item p{font-size:14px}
+ .market-strip .case__name{font-size:17px}
+ .market-item h2{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.market-grid img{transition:none}}
+html:has(.market-zoom[open]){overflow:hidden}
+.market-zoom{background:transparent;border:0;padding:0;max-width:none;max-height:none;width:min(95vw,calc(75dvh - 64px));color:#fff;overflow:visible}
+.market-zoom::backdrop{background:#070706f5}
+.market-zoom img{width:100%;height:auto;border-radius:10px;touch-action:pan-y pinch-zoom}
+.market-tools{display:flex;align-items:center;gap:8px;margin-top:10px}
+.market-tools button{background:#242423;color:#fff;border:none;cursor:pointer;padding:0;min-width:44px;height:44px;border-radius:50%;font:24px/1 Arial}
+.market-tools button:hover{background:var(--lime);color:#111}
+.market-tools span{flex:auto;font-size:15px;font-weight:700;text-align:center;line-height:1.15}
+@media(max-width:720px){
+ #work .filter{overflow:visible;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0}
+ #work .chip{font-size:14px;padding:7px 12px}
+ body:has([data-filter="marketplaces"][aria-pressed="true"]) .fab{display:none}
+}
